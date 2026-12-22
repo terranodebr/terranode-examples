@@ -1,5 +1,8 @@
 {
   "name": "integracao-simples",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "standardwebhooks": "1.4.2"
+  }
 }
