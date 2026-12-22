@@ -3,5 +3,5 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-# "docker run ... integracao preparar" roda o arquivo preparar.py.
+# "docker run ... integracao prepare" runs prepare.py.
 ENTRYPOINT ["python", "-m"]

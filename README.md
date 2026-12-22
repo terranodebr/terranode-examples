@@ -12,7 +12,7 @@ Uma integração de ida e volta para inspeção de postes. O seu sistema manda a
 
 O exemplo acompanha uma série de três artigos no [blog do TerraNode](https://terranode.com.br/blog/), e cada artigo acrescenta um comando. Por enquanto existe o do primeiro:
 
-- `preparar` confere a chave de API e cria o formulário de inspeção, se ele ainda não existir.
+- `prepare` confere a chave de API e cria o formulário de inspeção, se ele ainda não existir.
 
 As versões em Python e em JavaScript fazem a mesma coisa.
 
