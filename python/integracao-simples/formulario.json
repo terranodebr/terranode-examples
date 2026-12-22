@@ -1,0 +1,79 @@
+{
+  "name": "Inspeção de postes",
+  "slug": "inspecao-de-postes",
+  "schema": {
+    "x-terranode-order": [
+      "numero_do_poste",
+      "situacao",
+      "componente",
+      "severidade",
+      "descricao_do_dano",
+      "fotos",
+      "observacao"
+    ],
+    "properties": {
+      "numero_do_poste": {
+        "title": "Número do poste",
+        "x-terranode-widget": "shortText",
+        "x-terranode-required": true
+      },
+      "situacao": {
+        "title": "Situação",
+        "x-terranode-widget": "choice",
+        "x-terranode-required": true,
+        "x-terranode-ui": {
+          "options": ["Conforme", "Não conforme"],
+          "selection": "single",
+          "allow_new_entry": false
+        }
+      },
+      "componente": {
+        "title": "Componente",
+        "x-terranode-widget": "choice",
+        "x-terranode-ui": {
+          "options": ["Poste", "Cruzeta", "Condutor", "Isolador", "Transformador"],
+          "selection": "single",
+          "allow_new_entry": false
+        },
+        "x-terranode-show-when": {
+          "match": "all",
+          "rules": [{ "field": "situacao", "op": "equals", "value": "Não conforme" }]
+        }
+      },
+      "severidade": {
+        "title": "Severidade",
+        "x-terranode-widget": "choice",
+        "x-terranode-ui": {
+          "options": ["Baixa", "Média", "Alta"],
+          "selection": "single",
+          "allow_new_entry": false
+        },
+        "x-terranode-show-when": {
+          "match": "all",
+          "rules": [{ "field": "situacao", "op": "equals", "value": "Não conforme" }]
+        }
+      },
+      "descricao_do_dano": {
+        "title": "Descrição do dano",
+        "x-terranode-widget": "longText",
+        "x-terranode-required": true,
+        "x-terranode-show-when": {
+          "match": "all",
+          "rules": [{ "field": "severidade", "op": "equals", "value": "Alta" }]
+        }
+      },
+      "fotos": {
+        "title": "Fotos",
+        "x-terranode-widget": "photos",
+        "x-terranode-show-when": {
+          "match": "all",
+          "rules": [{ "field": "situacao", "op": "equals", "value": "Não conforme" }]
+        }
+      },
+      "observacao": {
+        "title": "Observação",
+        "x-terranode-widget": "longText"
+      }
+    }
+  }
+}
